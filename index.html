@@ -778,7 +778,8 @@
           var u = d.user;
           if (!u || typeof u !== 'object' || !u.who) localStorage.removeItem('GHL_LAST_USER');
           else localStorage.setItem('GHL_LAST_USER', JSON.stringify({ who: String(u.who).slice(0, 200), name: String(u.name || '').slice(0, 200), type: String(u.type || '').slice(0, 20),
-            share: u.share, rowIndex: Number(u.rowIndex) || 0, fp: /^[0-9a-f]{64}$/.test(String(u.fp || '')) ? String(u.fp) : '', prefs: u.prefs && typeof u.prefs === 'object' ? u.prefs : null, t: Date.now() }));
+            share: u.share, rowIndex: Number(u.rowIndex) || 0, fp: /^[0-9a-f]{64}$/.test(String(u.fp || '')) ? String(u.fp) : '', prefs: u.prefs && typeof u.prefs === 'object' ? u.prefs : null,
+            bell: /^[0-9a-f]{64}$/.test(String(u.bell || '')) ? String(u.bell) : '', t: Date.now() }));   // 1 Dec 2026: the doorbell version at save (partners' instant open)
         } catch (err) {}
         return;
       }
